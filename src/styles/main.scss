@@ -1,0 +1,499 @@
+@import './variables';
+@import './mixins';
+
+// Reset and base styles
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-secondary;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $color-text;
+  background-color: $color-background;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-primary;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $color-text;
+  margin-bottom: $spacing-md;
+}
+
+h1 {
+  font-size: $font-size-4xl;
+
+  @include respond-to(md) {
+    font-size: 3rem;
+  }
+}
+
+h2 {
+  font-size: $font-size-3xl;
+
+  @include respond-to(md) {
+    font-size: 2.25rem;
+  }
+}
+
+h3 {
+  font-size: $font-size-2xl;
+}
+
+p {
+  margin-bottom: $spacing-md;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-primary-dark;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Header styles with BEM
+.header {
+  background-color: $color-background;
+  border-bottom: 1px solid $color-border;
+  padding: $spacing-md 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header__container {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.header__logo-link {
+  font-family: $font-family-primary;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  
+  &:hover {
+    color: $color-primary-dark;
+  }
+}
+
+.header__nav {
+  display: flex;
+  gap: $spacing-lg;
+  flex-wrap: wrap;
+}
+
+.header__nav-link {
+  font-size: $font-size-base;
+  color: $color-text;
+  position: relative;
+  padding: $spacing-sm 0;
+  
+  &:hover {
+    color: $color-primary;
+  }
+
+  &.router-link-active {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: $color-primary;
+    }
+  }
+}
+
+// Main content
+.main {
+  min-height: calc(100vh - 200px);
+}
+
+// Footer styles with BEM
+.footer {
+  background-color: $color-text;
+  color: $color-background;
+  padding: $spacing-xl 0;
+  margin-top: $spacing-3xl;
+}
+
+.footer__container {
+  @include container;
+  text-align: center;
+}
+
+.footer__text {
+  color: $color-text-lighter;
+  font-size: $font-size-sm;
+  margin: 0;
+}
+
+// Hero section with BEM
+.hero {
+  background: linear-gradient(135deg, $color-primary-dark 0%, $color-primary 100%);
+  color: $color-background;
+  padding: $spacing-3xl 0;
+  text-align: center;
+}
+
+.hero__container {
+  @include container;
+}
+
+.hero__title {
+  font-size: $font-size-4xl;
+  color: $color-background;
+  margin-bottom: $spacing-lg;
+
+  @include respond-to(md) {
+    font-size: 4rem;
+  }
+}
+
+.hero__subtitle {
+  font-size: $font-size-xl;
+  margin-bottom: $spacing-xl;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero__cta {
+  display: inline-block;
+}
+
+// Featured section with BEM
+.featured {
+  padding: $spacing-3xl 0;
+}
+
+.featured__container {
+  @include container;
+}
+
+.featured__title {
+  text-align: center;
+  margin-bottom: $spacing-2xl;
+  font-size: $font-size-3xl;
+}
+
+.featured__grid {
+  @include grid(1, $spacing-xl);
+
+  @include respond-to(md) {
+    @include grid(2, $spacing-xl);
+  }
+
+  @include respond-to(lg) {
+    @include grid(3, $spacing-xl);
+  }
+}
+
+.featured__loading,
+.featured__error {
+  text-align: center;
+  padding: $spacing-2xl;
+  color: $color-text-light;
+}
+
+.featured__error {
+  color: $color-error;
+}
+
+// Article card with BEM
+.article-card {
+  background-color: $color-background;
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.article-card__link {
+  display: block;
+  color: inherit;
+}
+
+.article-card__image-wrapper {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: $color-background-light;
+}
+
+.article-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform $transition-slow;
+}
+
+.article-card:hover .article-card__image {
+  transform: scale(1.05);
+}
+
+.article-card__content {
+  padding: $spacing-lg;
+}
+
+.article-card__category {
+  display: inline-block;
+  font-size: $font-size-sm;
+  color: $color-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: $spacing-sm;
+  font-weight: $font-weight-semibold;
+}
+
+.article-card__title {
+  font-size: $font-size-xl;
+  margin-bottom: $spacing-sm;
+  color: $color-text;
+}
+
+.article-card__excerpt {
+  color: $color-text-light;
+  margin-bottom: $spacing-md;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+}
+
+.article-card__price {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  margin-top: $spacing-md;
+}
+
+// Button styles with BEM
+.button {
+  @include button-reset;
+  display: inline-block;
+  padding: $spacing-md $spacing-xl;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  text-align: center;
+  border-radius: 4px;
+  transition: all $transition-base;
+  cursor: pointer;
+}
+
+.button--primary {
+  background-color: $color-secondary;
+  color: $color-text;
+  
+  &:hover {
+    background-color: darken($color-secondary, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+// Articles page with BEM
+.articles {
+  padding: $spacing-3xl 0;
+}
+
+.articles__container {
+  @include container;
+}
+
+.articles__title {
+  text-align: center;
+  margin-bottom: $spacing-2xl;
+}
+
+.articles__filters {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: $spacing-2xl;
+}
+
+.articles__filter {
+  @include button-reset;
+  padding: $spacing-sm $spacing-lg;
+  background-color: $color-background-light;
+  border: 1px solid $color-border;
+  border-radius: 4px;
+  font-size: $font-size-sm;
+  color: $color-text;
+  transition: all $transition-base;
+
+  &:hover {
+    background-color: $color-primary;
+    color: $color-background;
+    border-color: $color-primary;
+  }
+
+  &--active {
+    background-color: $color-primary;
+    color: $color-background;
+    border-color: $color-primary;
+  }
+}
+
+.articles__grid {
+  @include grid(1, $spacing-xl);
+
+  @include respond-to(md) {
+    @include grid(2, $spacing-xl);
+  }
+
+  @include respond-to(lg) {
+    @include grid(3, $spacing-xl);
+  }
+}
+
+.articles__loading,
+.articles__error,
+.articles__empty {
+  text-align: center;
+  padding: $spacing-2xl;
+  color: $color-text-light;
+}
+
+.articles__error {
+  color: $color-error;
+}
+
+// Article detail page with BEM
+.article-detail {
+  padding: $spacing-3xl 0;
+}
+
+.article-detail__container {
+  @include container;
+  max-width: 800px;
+}
+
+.article-detail__header {
+  margin-bottom: $spacing-2xl;
+  text-align: center;
+}
+
+.article-detail__category {
+  display: inline-block;
+  font-size: $font-size-sm;
+  color: $color-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: $spacing-md;
+  font-weight: $font-weight-semibold;
+}
+
+.article-detail__title {
+  font-size: $font-size-4xl;
+  margin-bottom: $spacing-lg;
+  color: $color-text;
+}
+
+.article-detail__excerpt {
+  font-size: $font-size-lg;
+  color: $color-text-light;
+  margin-bottom: $spacing-lg;
+  font-style: italic;
+}
+
+.article-detail__price {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  margin-top: $spacing-md;
+}
+
+.article-detail__image-wrapper {
+  width: 100%;
+  margin-bottom: $spacing-2xl;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.article-detail__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.article-detail__body {
+  margin-top: $spacing-2xl;
+}
+
+// Rich text styles are handled by RichText component
+
+.article-detail__loading,
+.article-detail__error,
+.article-detail__not-found {
+  text-align: center;
+  padding: $spacing-3xl;
+  color: $color-text-light;
+}
+
+.article-detail__error {
+  color: $color-error;
+}
+
+// About page with BEM
+.about {
+  padding: $spacing-3xl 0;
+}
+
+.about__container {
+  @include container;
+  max-width: 800px;
+}
+
+.about__title {
+  text-align: center;
+  margin-bottom: $spacing-2xl;
+}
+
+.about__content {
+  line-height: $line-height-relaxed;
+}
+
+.about__text {
+  font-size: $font-size-lg;
+  margin-bottom: $spacing-lg;
+  color: $color-text;
+}
+
